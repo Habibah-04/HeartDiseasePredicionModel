@@ -124,7 +124,7 @@ p, label {
 /* Buttons */
 .stButton > button {
     background: #2457A6;
-    color: white !important;
+    color: #FFFFFF !important;
     border: 1px solid #2457A6;
     border-radius: 11px;
     padding: 12px 20px;
