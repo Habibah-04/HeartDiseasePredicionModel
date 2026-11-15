@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -39,7 +38,7 @@ load_dotenv(BASE_DIR / ".env")
 
 
 # =========================================================
-# PREMIUM MAROON / BLACK / WHITE / BLUE THEME
+# LIGHT THEME — WHITE BACKGROUND / BLACK TEXT / BLUE ACCENTS
 # =========================================================
 
 st.markdown("""
@@ -48,10 +47,8 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 .stApp {
-    background:
-        radial-gradient(circle at 90% 5%, #25203B 0%, transparent 30%),
-        linear-gradient(135deg, #100B10, #191019 55%, #101522);
-    color: #F8F5F7;
+    background: #F5F7FB;
+    color: #111827;
     font-family: 'Inter', sans-serif;
 }
 
@@ -61,120 +58,140 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #26131E, #110C12);
-    border-right: 1px solid #57283C;
+    background: #FFFFFF;
+    border-right: 1px solid #E5E7EB;
 }
 
 [data-testid="stSidebar"] * {
-    color: #F8F5F7;
+    color: #111827;
 }
 
-h1, h2, h3 {
-    color: #FFFFFF !important;
+/* Headings and text */
+h1, h2, h3, h4, h5, h6 {
+    color: #111827 !important;
     font-weight: 800 !important;
 }
 
 p, label {
-    color: #C9BEC7;
+    color: #1F2937;
 }
 
+[data-testid="stCaptionContainer"] {
+    color: #64748B !important;
+}
+
+/* Hero section */
 .hero {
     padding: 35px;
     border-radius: 22px;
-    background: linear-gradient(120deg, #51182F, #261525 65%, #18243C);
-    border: 1px solid #71304B;
+    background: linear-gradient(120deg, #FFFFFF, #EEF4FF);
+    border: 1px solid #D8E3F5;
     margin-bottom: 25px;
-    box-shadow: 0 10px 35px #00000040;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
 }
 
 .hero-title {
     font-size: 38px;
     font-weight: 800;
-    color: white;
+    color: #111827;
     margin-bottom: 8px;
 }
 
 .hero-subtitle {
-    color: #E0D4DC;
+    color: #374151;
     font-size: 15px;
 }
 
-.section-heading {
-    font-size: 23px;
-    font-weight: 750;
-    color: #FFFFFF;
-    margin: 15px 0;
-}
-
+/* Metric cards */
 [data-testid="stMetric"] {
-    background: linear-gradient(145deg, #2B1925, #191B29);
-    border: 1px solid #643047;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
     border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 5px 20px #00000025;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
 }
 
 [data-testid="stMetricLabel"] {
-    color: #BDAFBA !important;
+    color: #475569 !important;
 }
 
 [data-testid="stMetricValue"] {
-    color: #FFFFFF !important;
+    color: #111827 !important;
 }
 
+/* Buttons */
 .stButton > button {
-    background: linear-gradient(90deg, #78213F, #A52D50);
-    color: white !important;
-    border: none;
+    background: #2457A6;
+    color: #FFFFFF !important;
+    border: 1px solid #2457A6;
     border-radius: 11px;
     padding: 12px 20px;
     font-weight: 700;
-    transition: 0.3s;
+    transition: 0.2s ease;
 }
 
 .stButton > button:hover {
-    background: linear-gradient(90deg, #2866A8, #3985D6);
-    box-shadow: 0 5px 18px #3985D655;
-    transform: translateY(-2px);
+    background: #173F7A;
+    border-color: #173F7A;
+    box-shadow: 0 5px 16px rgba(36, 87, 166, 0.20);
+    transform: translateY(-1px);
 }
 
+/* Input fields */
 .stNumberInput input,
-.stSelectbox div[data-baseweb="select"] {
-    background: #251A25 !important;
-    color: white !important;
+.stTextInput input,
+.stTextArea textarea,
+[data-baseweb="select"] > div {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: 1px solid #CBD5E1 !important;
     border-radius: 10px !important;
 }
 
+/* Expanders */
 [data-testid="stExpander"] {
-    background: #201721;
-    border: 1px solid #633047;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
     border-radius: 12px;
 }
 
+/* Tabs */
 [data-testid="stTabs"] button {
-    color: #D5C7D0;
+    color: #374151;
     font-weight: 600;
 }
 
 [data-testid="stTabs"] button[aria-selected="true"] {
-    color: #E96B91;
+    color: #2457A6;
 }
 
+/* Dividers */
 hr {
-    border-color: #633047;
+    border-color: #E2E8F0;
 }
 
+/* Tables */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background: #FFFFFF;
+}
+
+/* Footer */
 .footer {
     text-align: center;
-    color: #948591;
+    color: #64748B;
     font-size: 12px;
     padding: 25px;
 }
 
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
 </style>
 """, unsafe_allow_html=True)
-
 
 # =========================================================
 # DATA LOADING
@@ -337,37 +354,49 @@ with st.sidebar:
 
 
 # =========================================================
-# REUSABLE CHART STYLE
+# REUSABLE CHART STYLE — LIGHT THEME
 # =========================================================
 
 MAROON = "#A52D50"
-BLUE = "#3985D6"
-WHITE = "#F8F5F7"
-MUTED = "#C9BEC7"
+BLUE = "#2457A6"
+WHITE = "#FFFFFF"
+MUTED = "#374151"
 
 
 def style_chart(ax):
 
-    ax.set_facecolor("#211721")
-    ax.tick_params(colors=MUTED, labelsize=9)
+    ax.set_facecolor("#FFFFFF")
 
-    ax.xaxis.label.set_color(WHITE)
-    ax.yaxis.label.set_color(WHITE)
-    ax.title.set_color(WHITE)
+    ax.tick_params(
+        colors=MUTED,
+        labelsize=9
+    )
+
+    ax.xaxis.label.set_color("#111827")
+    ax.yaxis.label.set_color("#111827")
+    ax.title.set_color("#111827")
 
     for spine in ax.spines.values():
-        spine.set_color("#563044")
+        spine.set_color("#CBD5E1")
 
-    ax.grid(axis="y", alpha=0.15, color="white")
+    ax.grid(
+        axis="y",
+        alpha=0.25,
+        color="#94A3B8"
+    )
 
 
 def show_chart(fig):
 
-    fig.patch.set_facecolor("#211721")
-    st.pyplot(fig, use_container_width=True)
+    fig.patch.set_facecolor("#FFFFFF")
+
+    st.pyplot(
+        fig,
+        use_container_width=True
+    )
+
     plt.close(fig)
-
-
+    
 # =========================================================
 # DASHBOARD
 # =========================================================
@@ -940,32 +969,34 @@ elif page == "Data Analytics":
 
             show_chart(fig)
 
-    with tab3:
 
-        st.markdown("### Feature Correlation Heatmap")
+with tab3:
 
-        fig, ax = plt.subplots(figsize=(11, 7))
+    st.markdown("### Feature Correlation Heatmap")
 
-        sns.heatmap(
-            df.corr(numeric_only=True),
-            annot=True,
-            fmt=".2f",
-            cmap="RdBu_r",
-            center=0,
-            linewidths=0.4,
-            linecolor="#342532",
-            ax=ax,
-            annot_kws={"size": 8}
-        )
+    fig, ax = plt.subplots(figsize=(11, 7))
 
-        ax.tick_params(colors=WHITE)
+    sns.heatmap(
+        df.corr(numeric_only=True),
+        annot=True,
+        fmt=".2f",
+        cmap="RdBu_r",
+        center=0,
+        linewidths=0.4,
+        linecolor="#CBD5E1",
+        ax=ax,
+        annot_kws={"size": 8}
+    )
 
-        plt.xticks(rotation=45, ha="right")
-        plt.yticks(rotation=0)
+    # Light theme
+    ax.tick_params(colors="#111827")
+    ax.set_facecolor("#FFFFFF")
+    fig.patch.set_facecolor("#FFFFFF")
 
-        fig.patch.set_facecolor("#211721")
+    plt.xticks(rotation=45, ha="right")
+    plt.yticks(rotation=0)
 
-        show_chart(fig)
+    show_chart(fig)
 
     st.markdown("### Dataset Preview")
 
