@@ -970,33 +970,32 @@ elif page == "Data Analytics":
             show_chart(fig)
 
 
-with tab3:
+    with tab3:
 
-    st.markdown("### Feature Correlation Heatmap")
+        st.markdown("### Feature Correlation Heatmap")
 
-    fig, ax = plt.subplots(figsize=(11, 7))
+        fig, ax = plt.subplots(figsize=(11, 7))
 
-    sns.heatmap(
-        df.corr(numeric_only=True),
-        annot=True,
-        fmt=".2f",
-        cmap="RdBu_r",
-        center=0,
-        linewidths=0.4,
-        linecolor="#CBD5E1",
-        ax=ax,
-        annot_kws={"size": 8}
-    )
+        sns.heatmap(
+            df.corr(numeric_only=True),
+            annot=True,
+            fmt=".2f",
+            cmap="RdBu_r",
+            center=0,
+            linewidths=0.4,
+            linecolor="#CBD5E1",
+            ax=ax,
+            annot_kws={"size": 8}
+        )
 
-    # Light theme
-    ax.tick_params(colors="#111827")
-    ax.set_facecolor("#FFFFFF")
-    fig.patch.set_facecolor("#FFFFFF")
+        ax.tick_params(colors="#111827")
+        ax.set_facecolor("#FFFFFF")
+        fig.patch.set_facecolor("#FFFFFF")
 
-    plt.xticks(rotation=45, ha="right")
-    plt.yticks(rotation=0)
+        plt.xticks(rotation=45, ha="right")
+        plt.yticks(rotation=0)
 
-    show_chart(fig)
+        show_chart(fig)
 
     st.markdown("### Dataset Preview")
 
@@ -1012,7 +1011,6 @@ with tab3:
 # =========================================================
 
 elif page == "About Project":
-
     st.markdown("""
     <div class="hero">
         <div class="hero-title">About CardioAI</div>
