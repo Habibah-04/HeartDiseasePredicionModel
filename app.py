@@ -21,6 +21,16 @@ try:
 except ImportError:
     genai = None
 
+# Gemini API configuration
+api_key = st.secrets.get(
+    "GEMINI_API_KEY",
+    os.getenv("GEMINI_API_KEY")
+)
+
+client = None
+
+if genai and api_key:
+    client = genai.Client(api_key=api_key)
 
 # =========================================================
 # PAGE CONFIGURATION
